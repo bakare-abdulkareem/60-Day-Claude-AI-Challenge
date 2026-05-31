@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Persona — Abdulkareem Bakare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #2D1B69;
+    --purple-mid: #3D2B85;
+    --purple-light: #5B3FA6;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-pale: #F5E6B8;
+    --cream: #FAF6EE;
+    --text-dark: #1A0F3C;
+  }
+
+  body {
+    background: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 780px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.3);
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TOP HEADER */
+  .header {
+    background: var(--purple);
+    padding: 48px 52px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s both;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .badge span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .name-block { animation: fadeUp 0.8s 0.15s both; }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .name span {
+    color: var(--gold);
+  }
+
+  .alias {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: rgba(201,168,76,0.7);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    animation: fadeUp 0.8s 0.2s both;
+  }
+
+  .role-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 5px 12px;
+    border-radius: 2px;
+    font-size: 11px;
+    color: rgba(250,246,238,0.8);
+    letter-spacing: 0.05em;
+  }
+
+  .role-pill.gold {
+    background: rgba(201,168,76,0.2);
+    border-color: rgba(201,168,76,0.4);
+    color: var(--gold-light);
+  }
+
+  /* BODY */
+  .body {
+    padding: 44px 52px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+
+  .section { animation: fadeUp 0.8s 0.25s both; }
+  .section + .section { animation-delay: 0.3s; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(45,27,105,0.15);
+  }
+
+  .mission-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-dark);
+    font-weight: 300;
+  }
+
+  .mission-text strong {
+    color: var(--purple);
+    font-weight: 500;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-dark);
+  }
+
+  .skill-icon {
+    width: 28px; height: 28px;
+    border-radius: 2px;
+    background: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .skill-item span {
+    font-weight: 400;
+    color: #3D2B85;
+  }
+
+  /* MISSION STATEMENT FULL WIDTH */
+  .full-width {
+    grid-column: 1 / -1;
+  }
+
+  .goal-box {
+    background: var(--purple);
+    padding: 28px 32px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .goal-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+
+  .goal-box::after {
+    content: '"';
+    position: absolute;
+    right: 24px; top: -10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 100px;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+  }
+
+  .goal-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .goal-text strong {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid rgba(45,27,105,0.1);
+    padding: 20px 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(45,27,105,0.03);
+    animation: fadeUp 0.8s 0.4s both;
+  }
+
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--purple);
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-sep {
+    width: 1px; height: 20px;
+    background: rgba(45,27,105,0.2);
+  }
+
+  .footer-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(45,27,105,0.4);
+    letter-spacing: 0.1em;
+  }
+
+  .challenge-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--purple);
+    padding: 8px 16px;
+    border-radius: 2px;
+  }
+
+  .challenge-badge span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  /* DECORATIVE CORNER */
+  .corner-deco {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 120px; height: 120px;
+    opacity: 0.04;
+  }
+
+  .corner-deco svg { width: 100%; height: 100%; }
+
+  /* LOCATION ROW */
+  .location-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(250,246,238,0.5);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+    animation: fadeUp 0.8s 0.22s both;
+  }
+
+  .loc-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">
+      <div class="badge-dot"></div>
+      <span>AI Persona · Day 01 · 60-Day Claude AI Challenge</span>
+    </div>
+
+    <div class="name-block">
+      <div class="name">Abdulkareem <span>Bakare</span></div>
+      <div class="alias">// CEO Kalim Hub</div>
+    </div>
+
+    <div class="location-row">
+      <div class="loc-dot"></div>
+      Lagos, Nigeria · UNILAG · PharmD Year 1
+    </div>
+
+    <div class="roles">
+      <div class="role-pill gold">Pharmacy Student</div>
+      <div class="role-pill gold">EdTech Founder</div>
+      <div class="role-pill">Cowrywise Campus Ambassador</div>
+      <div class="role-pill">LinkedIn Content Creator</div>
+      <div class="role-pill">JAMB Prep Specialist</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- MISSION -->
+    <div class="section">
+      <div class="section-label">Mission</div>
+      <p class="mission-text">
+        I'm building at the intersection of <strong>pharmacy, education, and entrepreneurship</strong> to solve Nigeria's counterfeit drug crisis and close the academic gap for students who deserve better resources.
+      </p>
+    </div>
+
+    <!-- HOW I USE AI -->
+    <div class="section">
+      <div class="section-label">How I Use Claude AI</div>
+      <ul class="skill-list">
+        <li class="skill-item">
+          <div class="skill-icon">🏗️</div>
+          <span>Build interactive study tools for students</span>
+        </li>
+        <li class="skill-item">
+          <div class="skill-icon">✍️</div>
+          <span>Create & scale Kalim Hub content</span>
+        </li>
+        <li class="skill-item">
+          <div class="skill-icon">📊</div>
+          <span>Analyse data — cohort tracking & research</span>
+        </li>
+        <li class="skill-item">
+          <div class="skill-icon">💡</div>
+          <span>Think through systems & strategy</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- GOAL QUOTE FULL WIDTH -->
+    <div class="section full-width">
+      <div class="section-label">60-Day Goal</div>
+      <div class="goal-box">
+        <p class="goal-text">
+          To ship <strong>60 real Claude AI projects</strong> that serve my pharmacy studies, grow Kalim Hub, and build a public portfolio that proves what consistency actually looks like — one day at a time.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <div class="footer-logo">Kalim<span>Hub</span></div>
+      <div class="footer-sep"></div>
+      <div class="footer-tag">#KALIMEducates · #60DayClaudeAIChallenge</div>
+    </div>
+    <div class="challenge-badge">
+      <div class="day-num">01</div>
+      <span>/ 60</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
